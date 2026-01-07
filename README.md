@@ -1,9 +1,9 @@
 # RAG Chatbot using n8n
 
-This project is a Retrieval-Augmented Generation (RAG) based chatbot built using n8n.  
-It retrieves relevant information from a knowledge base and generates accurate, context-aware responses using an AI model.
+This project implements a Retrieval-Augmented Generation (RAG) based chatbot using n8n.  
+The chatbot retrieves relevant information from an external knowledge base and generates accurate, context-aware responses using an AI model.
 
-The project demonstrates how RAG can be implemented using low-code automation workflows for real-world AI applications.
+The goal of this project is to demonstrate how RAG systems can be built using low-code automation workflows for real-world AI applications.
 
 ---
 
@@ -11,15 +11,17 @@ The project demonstrates how RAG can be implemented using low-code automation wo
 
 [![RAG Chatbot Demo](Capture.PNG)](https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU)
 
-Click the image above to watch the full workflow demonstration.
-or
-Video link : https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU
+Click the image above to watch the complete workflow demonstration.
+
+Direct video link:  
+https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU
+
 ---
 
 ## How It Works
 
 1. Documents are ingested into the workflow  
-2. Text is split into smaller chunks  
+2. Large text is split into smaller chunks  
 3. Embeddings are generated for each chunk  
 4. Embeddings are stored in a vector database  
 5. User queries are embedded at runtime  
@@ -31,10 +33,10 @@ Video link : https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU
 ## Features
 
 - Retrieval-Augmented Generation architecture  
-- Vector similarity search for relevant context  
+- Vector similarity search for contextual retrieval  
 - Context-aware AI responses  
-- Reduced hallucinations  
-- Fully built using n8n workflows  
+- Reduced hallucinations through grounded answers  
+- Fully implemented using n8n workflows  
 
 ---
 
@@ -63,8 +65,8 @@ Video link : https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU
 ## How to Use
 
 1. Import `rag basic.json` into n8n  
-2. Configure required credentials (LLM, embeddings, vector store)  
-3. Add your documents for ingestion  
+2. Configure the required credentials for the LLM, embeddings, and vector store  
+3. Add documents for ingestion  
 4. Execute the workflow  
 5. Start interacting with the chatbot  
 
@@ -73,10 +75,10 @@ Video link : https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU
 ## Project Purpose
 
 This project was built to demonstrate:
-- Practical implementation of RAG  
+- Practical implementation of RAG systems  
 - AI automation using n8n  
-- Vector databases and embeddings  
-- Real-world AI workflow design  
+- Use of vector databases and embeddings  
+- Design of real-world AI workflows  
 
 ---
 
