@@ -1,0 +1,335 @@
+{
+  "name": "rag basic",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "RAG",
+        "formDescription": "rag agent ",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "file",
+              "fieldLabel": "upload a document",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.4,
+      "position": [
+        -304,
+        272
+      ],
+      "id": "5a90b2a9-bacf-40af-bd01-a33ebac9e556",
+      "name": "On form submission",
+      "webhookId": "bae3339b-3f83-4823-b635-f55d31004755"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "embeddingBatchSize": 5,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -96,
+        272
+      ],
+      "id": "943afa5c-3eee-4987-aa94-32da1e8dde5c",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "iqHkukw23tmnWz6W",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        480
+      ],
+      "id": "26dd99f7-1c65-49c1-afde-a07a5d4229cf",
+      "name": "Embeddings Cohere",
+      "credentials": {
+        "cohereApi": {
+          "id": "2VCsiAkQ15tL7WeH",
+          "name": "CohereApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        48,
+        480
+      ],
+      "id": "cfacef2d-2bc2-4028-88c7-2840c2383fea",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "#Overview \nyou are a helpful intelligent information extracting assistant that answers any queries tha comes to you \nif you dont know the answer then say \"The requred information is not in my knowlwage base\"\n\n#Tools\nsupabase vector store1 : this will always be used when answering the quetions of the user \n\n## Rules \n\nYou must always pull information form vector stor\nyour answers need to be coincice and to the point\n\n# Tools\n\n#Rules"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        880,
+        272
+      ],
+      "id": "94826118-e594-476a-b60e-a47cdf00835c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        624,
+        272
+      ],
+      "id": "bfca5633-2a8e-4f8e-adbe-26779bc9993b",
+      "name": "When chat message received",
+      "webhookId": "fc7b2900-9f89-41d1-89d2-dd336655cf1e"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        752,
+        480
+      ],
+      "id": "8a4cce5b-f9aa-46c4-9d87-e4ed35da2752",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "4aDKBfvx48lGoVRm",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        896,
+        480
+      ],
+      "id": "ad760e29-0d67-4fee-bfb0-e0cdfcab45f9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Work with your data in supabase",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "topK": 10,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1072,
+        448
+      ],
+      "id": "1b192d26-d1e6-491a-989f-cfc67bc4da4a",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "iqHkukw23tmnWz6W",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        640
+      ],
+      "id": "8d44de68-f588-42ea-be88-4a93ded79814",
+      "name": "Embeddings Cohere1",
+      "credentials": {
+        "cohereApi": {
+          "id": "2VCsiAkQ15tL7WeH",
+          "name": "CohereApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Ingetion\n",
+        "height": 416,
+        "width": 688,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        192
+      ],
+      "typeVersion": 1,
+      "id": "f73a389b-42ce-4ef5-b457-b81e8e14a661",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# Chat",
+        "height": 640,
+        "width": 816,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "e4ae3790-8b63-4686-9316-ad879b72a51a",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Cohere": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Cohere1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "7d766df6-6998-4abd-ac04-38e26cca2410",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92c3806e4a028676d7f6f9aabefac09e69c42e39521c8b99f8ee2a47d382737a"
+  },
+  "id": "b9SCuftCTmaBwVsF",
+  "tags": []
+}
