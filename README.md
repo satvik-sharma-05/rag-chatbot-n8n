@@ -12,7 +12,8 @@ The project demonstrates how RAG can be implemented using low-code automation wo
 [![RAG Chatbot Demo](Capture.PNG)](https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU)
 
 Click the image above to watch the full workflow demonstration.
-
+or
+Video link : https://youtu.be/Sz-O8Wl1Ckw?si=bjqmm3jnqtv0LYBU
 ---
 
 ## How It Works
